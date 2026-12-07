@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vendor-neutral RAS programming and source-code engineering: Linux EDAC, rasdaemon, MCA, PCIe AER, kernel tracing, C and Python log analysis with fictional interactive labs.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sirimallarajkumar225-a11y.github.io/ras-academy/ras-programming-source-engineering.html">
+<title>RAS Programming &amp; Source Code Engineering | RAS Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2e;--line:#2a3b5b;--text:#e8eefc;--muted:#a6b3cc;--cyan:#55d6e8;--green:#63d6a2;--amber:#ffc66d;--red:#ff8995}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:radial-gradient(circle at 85% -5%,#20345a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1160px;margin:auto;padding:0 22px}.top{position:sticky;top:0;z-index:10;background:#0b1020ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:850}.brand b{color:var(--cyan)}nav{display:flex;flex-wrap:wrap;gap:13px;font-size:12px}nav a{color:var(--muted)}.hero{padding:46px 0 24px}.eyebrow,.tag{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:10px 0}.hero p,.lead{color:var(--muted);max-width:880px}.pill{display:inline-block;border:1px solid var(--line);border-radius:25px;padding:4px 9px;margin:5px 5px 0 0;color:var(--cyan);font-size:10px;font-weight:800}.notice{border:1px solid #725c32;background:#342b1c;color:#ffe2aa;border-radius:12px;padding:14px 16px;font-size:13px;margin:12px 0 24px}.section{padding:28px 0 32px;border-top:1px solid var(--line)}h2{font-size:26px;line-height:1.2;margin:6px 0 10px}h3{margin:5px 0 8px}p{margin:8px 0 12px}.muted,.small{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card,.panel{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.card p,.panel p{font-size:13px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.diagram{background:#0e1729;border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}.diagram svg{width:100%;min-width:620px;height:auto;display:block}.svgbox{fill:#182944;stroke:#49617f;stroke-width:1.5}.svgaccent{fill:#17374a;stroke:#55d6e8;stroke-width:1.6}.svgtext{fill:#e8eefc;font-size:16px;font-weight:700}.svgsub{fill:#a6b3cc;font-size:12px}.svgline{stroke:#55d6e8;stroke-width:2;fill:none}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.table th{color:var(--cyan)}pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{white-space:pre;overflow:auto;background:#080f1c;border:1px solid #26364e;border-radius:10px;padding:14px;color:#c6f5df;font-size:12px;line-height:1.6}.control{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.control label{font-size:13px;color:var(--muted)}select,button,textarea{font:inherit;color:var(--text);background:#101a2d;border:1px solid #344866;border-radius:8px;padding:9px 11px}button{cursor:pointer;font-weight:700}button:hover{border-color:var(--cyan)}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.output{border:1px solid var(--line);background:#08111f;border-radius:10px;padding:13px;min-height:76px;color:#c6f5df;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap}.callout{border-left:3px solid var(--amber);padding:9px 13px;background:#211e1a;color:#f4d9a8;font-size:13px;margin:12px 0}.quiz label{display:block;border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;font-size:13px}.quiz input{margin-right:8px}.feedback{min-height:28px;color:var(--green);font-size:13px}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lab-grid textarea{width:100%;min-height:150px;resize:vertical;font:12px/1.5 ui-monospace,Consolas,monospace}.footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:12px}.module-num{color:var(--green);font-weight:850;margin-right:7px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:8px;max-width:70%;justify-content:flex-end}.lab-grid{grid-template-columns:1fr}}@media(max-width:600px){.wrap{padding:0 15px}.grid,.two{grid-template-columns:1fr}.hero{padding-top:34px}nav{font-size:11px;max-width:62%;gap:6px}.table{min-width:650px}.card,.panel{padding:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><div class="brand">◈ <b>RAS</b> ACADEMY · PHASE 5.5</div><nav aria-label="Course navigation"><a href="#architecture">Architecture</a><a href="#subsystems">Subsystems</a><a href="#source">Source study</a><a href="#labs">Labs</a><a href="#projects">Projects</a></nav></div></header>
+<main class="wrap" id="top">
+<section class="hero"><div class="eyebrow">Advanced engineering · Linux internals · programming · evidence tooling</div><h1>RAS Programming &amp;<br><span style="color:var(--cyan)">Source Code Engineering</span></h1><p>Move from understanding RAS concepts to understanding how software discovers, processes, reports and investigates hardware-error evidence. Study public Linux interfaces, navigate kernel source, interpret event records and build small offline analysis tools.</p><span class="pill">PUBLIC-SOURCE EDITION</span><span class="pill">FICTIONAL LAB DATA</span><span class="pill">READ-ONLY WORKFLOWS</span></section>
+<div class="notice"><b>Scope and safety:</b> This course uses public documentation, upstream source references, independently written teaching examples and fictional records. It does not reproduce proprietary code, require kernel modifications, access hardware, trigger error injection or provide production fault-injection procedures. Source paths and interfaces change across kernel versions; always select and record the exact source revision being studied.</div>
+
+<section class="section" id="architecture"><div class="eyebrow">01 · RAS software architecture</div><h2>Understand the software path before reading code</h2><p class="lead">A hardware event may be captured by architecture-specific logic, firmware or a device/port service before it becomes a kernel message, trace event or userspace record. The path is conditional: no single Linux subsystem owns every RAS event.</p>
+<div class="diagram"><svg viewBox="0 0 1000 330" role="img" aria-labelledby="archTitle archDesc"><title id="archTitle">Conceptual RAS software evidence path</title><desc id="archDesc">Hardware and platform reporting feed architecture or device-specific kernel handlers. Kernel RAS subsystems expose logs, trace events and sysfs or device interfaces to userspace collectors and offline analysis tools.</desc>
+<rect class="svgaccent" x="18" y="24" width="205" height="72" rx="11"/><text class="svgtext" x="120" y="52" text-anchor="middle">Hardware / platform</text><text class="svgsub" x="120" y="74" text-anchor="middle">Memory · CPU · PCIe</text>
+<path class="svgline" d="M223 60 H270"/><rect class="svgbox" x="275" y="24" width="205" height="72" rx="11"/><text class="svgtext" x="377" y="52" text-anchor="middle">Delivery / capture</text><text class="svgsub" x="377" y="74" text-anchor="middle">Architecture · firmware · device</text>
+<path class="svgline" d="M480 60 H527"/><rect class="svgaccent" x="532" y="24" width="205" height="72" rx="11"/><text class="svgtext" x="634" y="52" text-anchor="middle">Kernel handling</text><text class="svgsub" x="634" y="74" text-anchor="middle">MCE · EDAC · AER · APEI</text>
+<path class="svgline" d="M737 60 H784"/><rect class="svgbox" x="789" y="24" width="193" height="72" rx="11"/><text class="svgtext" x="885" y="52" text-anchor="middle">Evidence interfaces</text><text class="svgsub" x="885" y="74" text-anchor="middle">Logs · trace · sysfs</text>
+<path class="svgline" d="M885 96 V145 H640"/><rect class="svgbox" x="532" y="150" width="450" height="70" rx="11"/><text class="svgtext" x="757" y="178" text-anchor="middle">Userspace collection</text><text class="svgsub" x="757" y="200" text-anchor="middle">rasdaemon · journal · approved collectors</text>
+<path class="svgline" d="M532 185 H470"/><rect class="svgaccent" x="18" y="150" width="447" height="70" rx="11"/><text class="svgtext" x="241" y="178" text-anchor="middle">Offline analysis and reporting</text><text class="svgsub" x="241" y="200" text-anchor="middle">Python parser · correlation · evidence summary</text>
+<path d="M757 220 V265 H500" class="svgline"/><rect class="svgbox" x="260" y="267" width="480" height="48" rx="9"/><text class="svgtext" x="500" y="297" text-anchor="middle">Bounded conclusion · source and limitations preserved</text></svg></div>
+<div class="grid" style="margin-top:13px"><article class="card"><div class="tag">Kernel space</div><h3>Capture and report</h3><p>Architecture- and device-specific code handles available state, applies subsystem logic and emits evidence through supported kernel interfaces.</p></article><article class="card"><div class="tag">Userspace</div><h3>Collect and persist</h3><p>Tools may subscribe to supported interfaces, read logs or collect records. Their coverage depends on kernel, configuration, permissions and platform.</p></article><article class="card"><div class="tag">Analysis</div><h3>Correlate and explain</h3><p>Offline tooling preserves raw data, identifies known fields, flags unknowns and separates observation from interpretation.</p></article></div>
+<div class="callout"><b>Key distinction:</b> EDAC, MCE, PCIe AER and APEI/GHES are related RAS areas, not one unified event pipeline. A record may be absent from one interface while available through another.</div></section>
+
+<section class="section" id="subsystems"><div class="eyebrow">02–06 · Linux RAS subsystems</div><h2>Map each subsystem to its evidence</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Area</th><th>Role in the learning model</th><th>Public source/documentation entry point</th><th>Important boundary</th></tr></thead><tbody>
+<tr><td><b>EDAC</b></td><td>Memory-controller and related error-reporting framework, where supported by a driver.</td><td><a href="https://docs.kernel.org/driver-api/edac.html" target="_blank" rel="noopener">Linux EDAC documentation</a></td><td>Not every controller exposes identical counters or topology; EDAC presence is not universal.</td></tr>
+<tr><td><b>rasdaemon</b></td><td>Userspace daemon that can collect supported kernel RAS trace events and maintain records.</td><td><a href="https://github.com/mchehab/rasdaemon" target="_blank" rel="noopener">Upstream rasdaemon project</a></td><td>Coverage depends on kernel tracepoints, build options, daemon version and configuration.</td></tr>
+<tr><td><b>MCE / MCA</b></td><td>x86 machine-check reporting and architecture-specific error state handling.</td><td><a href="https://docs.kernel.org/arch/x86/x86_64/machinecheck.html" target="_blank" rel="noopener">Linux x86 machine-check documentation</a></td><td>Register meaning and bank layout are processor-family and model dependent.</td></tr>
+<tr><td><b>PCIe AER</b></td><td>PCIe error reporting and recovery coordination through the PCIe port services.</td><td><a href="https://docs.kernel.org/PCI/pcieaer-howto.html" target="_blank" rel="noopener">Linux PCIe AER guide</a></td><td>OS ownership, firmware hand-off, topology and driver recovery callbacks matter.</td></tr>
+<tr><td><b>APEI / GHES</b></td><td>ACPI-described platform error sources and record delivery, where implemented.</td><td><a href="https://docs.kernel.org/firmware-guide/acpi/apei/index.html" target="_blank" rel="noopener">Linux APEI documentation</a></td><td>Not all systems use GHES; source type and notification protocol must be identified.</td></tr>
+</tbody></table></div>
+<h3>Choose a subsystem to inspect</h3><div class="control"><label for="subsystemPick">Subsystem</label><select id="subsystemPick"><option value="edac">EDAC</option><option value="rasdaemon">rasdaemon</option><option value="mce">MCE / MCA</option><option value="aer">PCIe AER</option><option value="apei">APEI / GHES</option></select></div><div class="output" id="subsystemOutput" aria-live="polite"></div></section>
+
+<section class="section" id="source"><div class="eyebrow">07 · Source-code navigation</div><h2>Read source with a repeatable method</h2><p class="lead">Do not start by searching for one familiar function name and assuming it represents the whole path. Pin a kernel version, identify the subsystem entry point, follow callers and data structures, then verify the emitted interface against documentation.</p>
+<div class="two"><article class="card"><div class="tag">Source study checklist</div><h3>Trace a reporting path</h3><ol><li>Record the repository, release tag or commit.</li><li>Find the subsystem documentation and Kconfig options.</li><li>Locate the relevant source directory and data structures.</li><li>Follow registration, event handling and reporting calls.</li><li>Identify locking, lifetime and error-handling assumptions.</li><li>Match output fields to tracepoints, logs or userspace interfaces.</li><li>Write down version and platform limitations.</li></ol></article><article class="card"><div class="tag">Public source entry points</div><h3>Where to begin</h3><ul><li><a href="https://github.com/torvalds/linux/tree/master/drivers/edac" target="_blank" rel="noopener">Linux: drivers/edac</a></li><li><a href="https://github.com/torvalds/linux/tree/master/arch/x86/kernel/cpu/mce" target="_blank" rel="noopener">Linux: x86 MCE</a></li><li><a href="https://github.com/torvalds/linux/tree/master/drivers/pci/pcie" target="_blank" rel="noopener">Linux: PCIe services</a></li><li><a href="https://github.com/torvalds/linux/tree/master/drivers/acpi/apei" target="_blank" rel="noopener">Linux: ACPI APEI</a></li><li><a href="https://github.com/mchehab/rasdaemon" target="_blank" rel="noopener">rasdaemon source</a></li></ul><p class="small">The master branch changes over time. For reproducible study, switch to the exact release tag or commit matching the system under investigation.</p></article></div>
+<h3>Illustrative C reading exercise</h3><p class="small">This is teaching pseudocode, not copied Linux kernel source and not a compilable driver.</p><pre><code>/* Conceptual event-handling outline */
+int handle_ras_event(const struct event_record *record)
+{
+    if (!record)
+        return -EINVAL;
+
+    preserve_raw_record(record);
+    classify_only_valid_fields(record);
+    report_with_source_context(record);
+
+    return 0;
+}</code></pre>
+<div class="callout">When reading real kernel C, inspect the actual structure definitions, call context, locking rules, return conventions and version-specific implementation. A short illustrative outline cannot replace that review.</div></section>
+
+<section class="section" id="interfaces"><div class="eyebrow">08 · Logs, tracepoints and sysfs</div><h2>Understand what each interface can and cannot tell you</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Interface</th><th>Typical use</th><th>Questions to ask</th></tr></thead><tbody>
+<tr><td>Kernel journal / ring buffer</td><td>Human-readable kernel messages for a boot or current session.</td><td>Was the message rate-limited, rotated, filtered or emitted on another boot?</td></tr>
+<tr><td>Tracepoints</td><td>Structured event hooks consumed by tracing tools or daemons.</td><td>Does this kernel expose the event? Was collection active at event time?</td></tr>
+<tr><td>sysfs</td><td>Kernel object attributes and subsystem-specific state.</td><td>Is the attribute present, read-only, driver-specific or transient?</td></tr>
+<tr><td>debugfs</td><td>Debug-oriented interfaces for development and diagnostics.</td><td>Is it enabled and supported? Is the content explicitly non-stable?</td></tr>
+<tr><td>Userspace database</td><td>Persisted event records from a collector such as rasdaemon.</td><td>Which events were subscribed to, when did the service start, and what was lost?</td></tr>
+</tbody></table></div>
+<h3>Read-only discovery examples</h3><pre><code># Kernel and boot context
+uname -r
+journalctl -k -b
+
+# Discover exposed EDAC directories
+ls /sys/devices/system/edac/mc/
+
+# Review PCIe topology and verbose device capabilities
+lspci -tv
+lspci -vv
+
+# If tracefs is already mounted and access is authorized:
+ls /sys/kernel/tracing/events/</code></pre>
+<p class="small">Examples are observational only. Output depends on system configuration, permissions, installed tools and available drivers. Do not mount, enable, write or alter interfaces on a production system as part of this course.</p></section>
+
+<section class="section" id="python"><div class="eyebrow">09 · Python evidence tooling</div><h2>Build a parser that preserves uncertainty</h2><p class="lead">A useful first tool does not guess the failed component. It normalizes known fields, retains the original line, marks missing data and groups events only when the grouping key is defensible.</p>
+<div class="two"><article class="card"><div class="tag">Design pattern</div><h3>Safe parser responsibilities</h3><ul><li>Keep the raw input unchanged.</li><li>Extract only documented, recognized fields.</li><li>Represent missing values as unknown, not zero.</li><li>Keep timestamp and clock context explicit.</li><li>Do not infer a DIMM, CPU core or slot from incomplete text.</li><li>Report unparsed lines and parser limitations.</li></ul></article><article class="card"><div class="tag">Illustrative Python</div><h3>Small parsing function</h3><pre><code>def parse_sample(line):
+    raw = line.rstrip("\\n")
+    fields = {
+        "raw": raw,
+        "source": None,
+        "severity": None,
+        "device": None,
+    }
+
+    if "EDAC" in raw:
+        fields["source"] = "EDAC"
+    elif "AER" in raw:
+        fields["source"] = "PCIe AER"
+    elif "MCE" in raw or "Machine Check" in raw:
+        fields["source"] = "MCE"
+
+    return fields</code></pre></article></div>
+<div class="callout">This simple example classifies a few fictional text patterns only. It is not a production log parser, does not decode binary CPER records and must not be used to make hardware service decisions.</div></section>
+
+<section class="section" id="labs"><div class="eyebrow">10 · Interactive practical labs</div><h2>Practice on fictional event records</h2><p class="lead">The lab below runs entirely in this page. It does not read system logs or execute shell commands. Use the sample data or paste your own clearly fictional training lines.</p>
+<div class="lab-grid"><div class="panel"><div class="tag">Fictional input</div><h3>RAS log sample analyzer</h3><textarea id="logInput" aria-label="Fictional RAS log input">[sample T0] EDAC MC0: corrected memory event count=2
+[sample T1] EDAC MC0: corrected memory event count=5
+[sample T2] PCIe AER: Corrected error reported by Root Port
+[sample T3] MCE: Machine Check event recorded; details incomplete</textarea><div class="control"><button type="button" id="analyzeBtn">Analyze sample</button><button type="button" id="resetBtn">Restore sample</button></div><p class="small">Counts and records are fictional. The analyzer uses simple keyword matching for learning only.</p></div><div class="panel"><div class="tag">Analysis output</div><h3>Recognized categories</h3><div class="output" id="analysisOutput" aria-live="polite">Select Analyze sample to inspect the fictional lines.</div></div></div>
+<div class="panel"><div class="tag">Event processing model</div><h3>Choose a reporting family</h3><div class="control"><label for="flowPick">Illustrative event</label><select id="flowPick"><option value="edac">Memory / EDAC</option><option value="mce">CPU / MCE</option><option value="aer">PCIe / AER</option><option value="ghes">Firmware / GHES</option></select></div><div class="output" id="flowOutput" aria-live="polite"></div></div>
+<div class="panel quiz"><div class="tag">Knowledge check</div><h3>What should a parser do when a source or location field is missing?</h3><label><input type="radio" name="parserQuiz" value="a">Fill in the most likely component based on the event category.</label><label><input type="radio" name="parserQuiz" value="b">Preserve the raw record, mark the field unknown and state the limitation.</label><label><input type="radio" name="parserQuiz" value="c">Discard the record because it is incomplete.</label><button type="button" id="quizCheck">Check answer</button><div class="feedback" id="quizFeedback" aria-live="polite">Select an answer, then check it.</div></div></section>
+
+<section class="section" id="projects"><div class="eyebrow">Engineering projects</div><h2>Apply the workflow end to end</h2><div class="grid"><article class="card"><div class="tag">Project 01</div><h3>Offline RAS log parser</h3><p>Build a Python tool for fictional EDAC, MCE and AER lines. Preserve raw text, classify known categories, flag unknowns and export a summary.</p></article><article class="card"><div class="tag">Project 02</div><h3>Kernel source walkthrough</h3><p>Choose one public kernel release and document a subsystem's source path, key structures, event flow and output interface with exact source references.</p></article><article class="card"><div class="tag">Project 03</div><h3>Evidence correlation report</h3><p>Correlate fictional host, firmware and management records while tracking clock differences, boot boundaries, identity and missing fields.</p></article><article class="card"><div class="tag">Project 04</div><h3>Tracepoint coverage study</h3><p>Compare available documented trace events across two kernel versions and explain how collector coverage changes.</p></article><article class="card"><div class="tag">Project 05</div><h3>Parser validation suite</h3><p>Create positive, negative, malformed, duplicate and incomplete fixtures. Test that unknown fields are never silently converted into facts.</p></article><article class="card"><div class="tag">Project 06</div><h3>Debugging case study</h3><p>Analyze a fictional multi-source incident, produce a timeline and separate observations, hypotheses, exclusions and next evidence needed.</p></article></div></section>
+
+<section class="section" id="references"><div class="eyebrow">Public references</div><h2>Documentation and source repositories</h2><ul><li><a href="https://docs.kernel.org/driver-api/edac.html" target="_blank" rel="noopener">Linux kernel EDAC documentation</a>.</li><li><a href="https://docs.kernel.org/arch/x86/x86_64/machinecheck.html" target="_blank" rel="noopener">Linux x86 machine-check documentation</a>.</li><li><a href="https://docs.kernel.org/PCI/pcieaer-howto.html" target="_blank" rel="noopener">Linux PCIe AER guide</a>.</li><li><a href="https://docs.kernel.org/firmware-guide/acpi/apei/index.html" target="_blank" rel="noopener">Linux APEI documentation</a>.</li><li><a href="https://docs.kernel.org/trace/index.html" target="_blank" rel="noopener">Linux tracing documentation</a>.</li><li><a href="https://github.com/torvalds/linux" target="_blank" rel="noopener">Linux kernel source repository</a>.</li><li><a href="https://github.com/mchehab/rasdaemon" target="_blank" rel="noopener">rasdaemon source repository</a>.</li><li><a href="https://docs.python.org/3/library/re.html" target="_blank" rel="noopener">Python regular-expression documentation</a>.</li></ul><p class="small">Use the source tag matching the system under study. Public upstream source is a reference point; distribution kernels may carry backports or downstream changes.</p></section>
+</main>
+<footer class="footer"><div class="wrap"><a href="./index.html">← RAS Academy home</a> · <a href="./firmware-platform-ras.html">Course 04</a> · <a href="./ras-validation-debugging.html">Course 11 workspace</a><p>RAS Academy · Phase 5.5 · Independent educational material using public references and fictional examples. No hardware access or production fault injection.</p></div></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const subsystemText={
+edac:"EDAC is a kernel framework used by supported memory-controller drivers to report error information. Inspect the controller driver, exposed mc*/csrow* or dimm* attributes for that kernel, and the documentation for the exact interface. Absence of EDAC data does not prove absence of memory errors.",
+rasdaemon:"rasdaemon is a userspace collector for supported RAS trace events. Its record set depends on kernel tracepoint availability, daemon version, configuration and whether the service was running when the event occurred.",
+mce:"The x86 machine-check subsystem handles architecture-specific machine-check state and reporting. Decode register fields only with the processor-family documentation and the correct kernel/source context; generic labels are not a universal root-cause map.",
+aer:"Linux PCIe AER support reports supported PCIe error conditions and coordinates recovery through port services. Firmware ownership, Root Port context, topology and driver callbacks affect what is visible and what recovery occurs.",
+apei:"APEI provides ACPI-described platform error interfaces. GHES is one source model, not a universal route. Confirm the actual source description, notification type, record format and kernel support."
+};
+function showSubsystem(){$("subsystemOutput").textContent=subsystemText[$("subsystemPick").value];}
+$("subsystemPick").addEventListener("change",showSubsystem);showSubsystem();
+const samples="[sample T0] EDAC MC0: corrected memory event count=2\n[sample T1] EDAC MC0: corrected memory event count=5\n[sample T2] PCIe AER: Corrected error reported by Root Port\n[sample T3] MCE: Machine Check event recorded; details incomplete";
+function analyze(){
+ const lines=$("logInput").value.split(/\r?\n/).filter(x=>x.trim());
+ const counts={EDAC:0,"PCIe AER":0,MCE:0,Other:0};
+ const findings=[];
+ lines.forEach((line,index)=>{
+  let kind="Other";
+  if(/EDAC/i.test(line))kind="EDAC";
+  else if(/AER|PCIe/i.test(line))kind="PCIe AER";
+  else if(/MCE|Machine Check/i.test(line))kind="MCE";
+  counts[kind]++;
+  findings.push("Line "+(index+1)+": "+kind+" · "+line.trim());
+ });
+ $("analysisOutput").textContent="Lines inspected: "+lines.length+"\nEDAC: "+counts.EDAC+"\nPCIe AER: "+counts["PCIe AER"]+"\nMCE: "+counts.MCE+"\nOther / unclassified: "+counts.Other+"\n\n"+(findings.length?findings.join("\n"):"No non-empty lines to inspect.")+"\n\nLimit: keyword classification only; no diagnosis or component attribution.";
+}
+$("analyzeBtn").addEventListener("click",analyze);
+$("resetBtn").addEventListener("click",()=>{$("logInput").value=samples;analyze();});
+const flows={
+edac:"Illustrative memory path: memory controller / platform captures a condition → supported driver reports through EDAC → kernel exposes messages or attributes → optional userspace collector persists supported events. Driver and platform support determine available details.",
+mce:"Illustrative CPU path: processor records machine-check state → architecture-specific delivery and kernel MCE handling → kernel interprets valid register state → logs or supported trace interfaces expose evidence. Model-specific decoding remains essential.",
+aer:"Illustrative PCIe path: PCIe component detects an error → hierarchy and Root Port reporting route it → Linux AER service gathers status and coordinates recovery where OS ownership exists → kernel messages and driver outcome provide evidence.",
+ghes:"Illustrative firmware path: firmware-described error source makes a record available → supported notification reaches the OS → APEI/GHES code consumes the record → kernel reports available CPER details. Source protocol and firmware design vary."
+};
+function showFlow(){$("flowOutput").textContent=flows[$("flowPick").value];}
+$("flowPick").addEventListener("change",showFlow);showFlow();
+$("quizCheck").addEventListener("click",()=>{
+ const selected=document.querySelector('input[name="parserQuiz"]:checked');
+ $("quizFeedback").textContent=!selected?"Select an answer first.":selected.value==="b"?"Correct. Preserve the raw evidence, mark missing fields as unknown and document the limitation. Do not infer a physical component from incomplete data.":"Not quite. Guessing creates unsupported evidence, while discarding an incomplete record can lose useful context. Preserve it and state what is missing.";
+});
+})();
+</script>
+</body>
+</html>
