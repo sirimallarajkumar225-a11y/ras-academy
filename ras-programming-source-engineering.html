@@ -82,7 +82,7 @@ ls /sys/kernel/tracing/events/</code></pre>
 
 <section class="section" id="python"><div class="eyebrow">09 · Python evidence tooling</div><h2>Build a parser that preserves uncertainty</h2><p class="lead">A useful first tool does not guess the failed component. It normalizes known fields, retains the original line, marks missing data and groups events only when the grouping key is defensible.</p>
 <div class="two"><article class="card"><div class="tag">Design pattern</div><h3>Safe parser responsibilities</h3><ul><li>Keep the raw input unchanged.</li><li>Extract only documented, recognized fields.</li><li>Represent missing values as unknown, not zero.</li><li>Keep timestamp and clock context explicit.</li><li>Do not infer a DIMM, CPU core or slot from incomplete text.</li><li>Report unparsed lines and parser limitations.</li></ul></article><article class="card"><div class="tag">Illustrative Python</div><h3>Small parsing function</h3><pre><code>def parse_sample(line):
-    raw = line.rstrip("\\n")
+    raw = line.rstrip("\n")
     fields = {
         "raw": raw,
         "source": None,
